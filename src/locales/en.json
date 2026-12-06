@@ -1,0 +1,140 @@
+{
+  "language": {
+    "switchLabel": "Switch to Spanish",
+    "button": "ES"
+  },
+  "theme": {
+    "light": "☀️ Light mode",
+    "dark": "🌙 Dark mode"
+  },
+  "hero": {
+    "title": "Your catalog, clean and ready for Shopify.",
+    "description": "Validate, find issues, and correct CSV files directly in your browser."
+  },
+  "importMode": {
+    "legend": "What would you like to do?",
+    "create": "Create new products",
+    "update": "Update existing products",
+    "createShort": "create products",
+    "updateShort": "update products"
+  },
+  "upload": {
+    "title": "Upload your CSV file",
+    "instructions": "Drag your file here or choose it from your device.",
+    "select": "Select file",
+    "selectAria": "Select CSV file",
+    "privacy": "Your files are processed locally. They are never uploaded to our servers."
+  },
+  "export": {
+    "download": "Download CSV",
+    "blocked": "Fix the CSV parsing errors before exporting to avoid losing data."
+  },
+  "corrections": {
+    "title": "Suggested safe corrections",
+    "description": "Only leading or trailing spaces in headers and known CSV fields will be removed. Product descriptions and other text fields are left unchanged.",
+    "count": "{{count}} proposed changes",
+    "review": "Review changes",
+    "previewTitle": "Preview; nothing changes until you confirm",
+    "change": "Row {{row}} · {{column}}: \"{{before}}\" -> \"{{after}}\"",
+    "showAll": "Show all {{count}} changes",
+    "confirm": "Confirm {{count}} changes",
+    "cancel": "Cancel",
+    "emptyCell": "(empty)"
+  },
+  "fileError": {
+    "invalidExtension": "Select a file with the .csv extension.",
+    "empty": "The file is empty or contains no headers.",
+    "read": "Could not read the file: {{message}}",
+    "export": "Could not export the CSV: {{message}}"
+  },
+  "preview": {
+    "dataRows_one": "{{count}} data row",
+    "dataRows_other": "{{count}} data rows",
+    "emptyRows": "The file contains headers but no data rows."
+  },
+  "summary": {
+    "ariaLabel": "CSV results summary",
+    "title": "Results summary",
+    "totalRows": "Rows analyzed",
+    "affectedRows": "Rows with issues",
+    "unaffectedRows": "Rows without detected issues",
+    "errors": "Errors",
+    "warnings": "Warnings",
+    "recommendations": "Recommendations",
+    "scope": "Affected rows count detected row-level issues. Header errors and warnings are counted separately. This analysis doesn't guarantee that Shopify will accept the import."
+  },
+  "editor": {
+    "ariaLabel": "Edit CSV row",
+    "title": "Edit row {{row}}",
+    "instructions": "Changes remain a draft until you preview and confirm them.",
+    "preview": "Preview changes",
+    "previewTitle": "Review changes before applying",
+    "before": "Before",
+    "after": "After",
+    "noChanges": "No changes to apply.",
+    "confirm": "Confirm changes",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "editRow": "Edit row {{row}}",
+    "pagination": "CSV table pages",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "pageStatus": "Rows {{start}}–{{end}} of {{total}}"
+  },
+  "parse": {
+    "located": "Row {{row}}: {{message}}",
+    "unlocated": "{{message}}"
+  },
+  "parseErrors": {
+    "missingQuotes": "A quoted field is missing a closing quote.",
+    "undetectableDelimiter": "The CSV delimiter couldn't be detected.",
+    "tooFewFields": "This row has fewer fields than expected.",
+    "tooManyFields": "This row has more fields than expected.",
+    "invalidQuotes": "The CSV contains invalid quote placement."
+  },
+  "shopify": {
+    "errorsLabel": "Shopify column issues",
+    "errorTitle": "Shopify column issues",
+    "warningLabel": "Shopify warnings",
+    "warningTitle": "Variant data warning",
+    "documentation": "View official Shopify documentation"
+  },
+  "structure": {
+    "ariaLabel": "CSV structure recommendations",
+    "title": "Structure recommendations",
+    "disclaimer": "These are general CatalogFix checks, not official Shopify errors.",
+    "duplicateSku": "SKU \"{{value}}\" appears again on row {{row}} (first found on row {{firstRow}}). This is a CatalogFix recommendation, not an official Shopify error.",
+    "more": "{{count}} more recommendations aren't shown."
+  },
+  "table": {
+    "column": "Column {{number}}"
+  },
+  "validation": {
+    "blankHeader": "Column {{column}} has no header.",
+    "duplicateHeader": "Column {{column}} has a duplicate header (column {{firstColumn}}).",
+    "columnCount": "Row {{row}} has {{actualColumns}} columns; {{expectedColumns}} were expected.",
+    "missingHeader": "The required column \"{{header}}\" is missing to {{mode}}.",
+    "barcodeConflict": "Don't include both \"Barcode\" and \"Barcodes\" columns; Shopify says this combination can't be imported.",
+    "variantDataDependency": "When updating SKU or Weight value (grams), Shopify requires the \"Option1 name\" and \"Option1 value\" columns to identify variants. If they're missing, a default variant can be created and existing variants deleted.",
+    "missingVariantHandle": "Shopify requires the \"URL handle\" column when creating variants.",
+    "missingVariantHandleRow": "Row {{row}}: Shopify requires a URL handle on each row with variant values.",
+    "variantIdImpact": "When updating, changing Option1 value, Option2 value, or Option3 value creates new variant IDs and might affect third-party dependencies.",
+    "tooManyProductOptions": "Shopify supports a maximum of three product options; check Option4 or higher columns.",
+    "missingTitle": "Row {{row}}: Title needs a value on the first row of each product.",
+    "missingStatus": "Row {{row}}: Status needs a value on the first row of each product when this column is included.",
+    "incompletePackedDimensions": "Row {{row}}: fill in Packed product length, width, height, and dimension unit, or leave all four blank. Shopify skips this rule if Requires shipping is false.",
+    "invalidPrice": "Row {{row}}: \"{{column}}\" must be a number without a currency symbol (received \"{{value}}\").",
+    "invalidStatus": "Row {{row}}: Status \"{{value}}\" isn't valid. Use active, draft, or archived.",
+    "invalidBoolean": "Row {{row}}: \"{{column}}\" must be true or false (received \"{{value}}\").",
+    "invalidWeightValue": "Row {{row}}: Weight value (grams) must be a whole numeric value without a unit or decimal (received \"{{value}}\").",
+    "invalidChoice": "Row {{row}}: \"{{column}}\" must be one of these values: {{allowedValues}} (received \"{{value}}\").",
+    "valueTooLong": "Row {{row}}: \"{{column}}\" has {{length}} characters; the documented maximum is {{limit}}.",
+    "tooManyTags": "Row {{row}}: Tags contains {{count}} tags; Shopify allows a maximum of 250 per product.",
+    "tooManyBarcodes": "Row {{row}}: Barcodes contains {{count}} codes; Shopify allows a maximum of 20.",
+    "handleContainsSpace": "Row {{row}}: URL handle \"{{value}}\" can't contain spaces.",
+    "invalidHandleCharacter": "Row {{row}}: URL handle \"{{value}}\" can contain only letters, numbers, and dashes.",
+    "invalidOptionLinkedTo": "Row {{row}}: \"{{column}}\" should use the format product.metafields.shopify.{taxonomy_attribute} (received \"{{value}}\").",
+    "unsupportedImageSuffix": "Row {{row}}: \"{{column}}\" shouldn't use image filenames ending in _thumb, _small, or _medium (received \"{{value}}\").",
+    "moreErrors": "{{count}} more validation messages aren't shown."
+  }
+}

@@ -1,0 +1,117 @@
+// @vitest-environment jsdom
+
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import i18n from './i18n'
+import App from './App'
+
+beforeEach(async () => {
+  localStorage.clear()
+  await i18n.changeLanguage('es')
+})
+
+afterEach(() => {
+  cleanup()
+})
+
+describe('App', () => {
+  it('reads a CSV file locally and renders its rows', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const file = new File(
+      ['Title,URL handle,Price\nShirt,shirt,9.99'],
+      'products.csv',
+      { type: 'text/csv' },
+    )
+
+    await user.upload(screen.getByLabelText('Seleccionar archivo CSV'), file)
+
+    expect(await screen.findByText('products.csv')).toBeTruthy()
+    expect(screen.getByRole('row', { name: /Shirt/ })).toBeTruthy()
+    expect(
+      screen.getByRole('region', { name: 'Resumen de resultados del CSV' }),
+    ).toBeTruthy()
+    expect(screen.getByText('Filas sin incidencias detectadas')).toBeTruthy()
+  })
+
+  it('previews safe corrections and applies them only after confirmation', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const file = new File(
+      [
+        ' URL handle ,Title,Price,Description\n product-1 ,Shirt, 9.99 , Keep this text ',
+      ],
+      'padded-products.csv',
+      { type: 'text/csv' },
+    )
+
+    await user.upload(screen.getByLabelText('Seleccionar archivo CSV'), file)
+    await screen.findByText('padded-products.csv')
+
+    const table = screen.getByRole('table')
+    const beforePreview = table.textContent
+    await user.click(screen.getByRole('button', { name: 'Revisar cambios' }))
+
+    expect(
+      screen.getByText('Vista previa; nada cambia hasta confirmar'),
+    ).toBeTruthy()
+    expect(table.textContent).toBe(beforePreview)
+
+    await user.click(
+      screen.getByRole('button', { name: 'Confirmar 3 cambios' }),
+    )
+
+    await waitFor(() => {
+      expect(table.textContent).toContain('product-1')
+      expect(table.textContent).toContain('9.99')
+    })
+    expect(table.textContent).toContain(' Keep this text ')
+    expect(table.textContent).not.toContain(' URL handle ')
+  })
+
+  it('lets users edit a row and navigate to the final page', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const rows = Array.from({ length: 26 }, (_, index) =>
+      `product-${index + 1},Product ${index + 1}`,
+    )
+    const file = new File(
+      [`URL handle,Title\n${rows.join('\n')}`],
+      'many-products.csv',
+      { type: 'text/csv' },
+    )
+
+    await user.upload(screen.getByLabelText('Seleccionar archivo CSV'), file)
+    await screen.findByText('many-products.csv')
+    await user.click(
+      screen.getByRole('button', { name: /^Editar fila 2$/ }),
+    )
+
+    await user.clear(screen.getByLabelText('Title'))
+    await user.type(screen.getByLabelText('Title'), 'Updated product')
+    await user.click(screen.getByRole('button', { name: 'Vista previa de cambios' }))
+
+    const table = screen.getByRole('table')
+    expect(table.textContent).toContain('Product 1')
+    await user.click(screen.getByRole('button', { name: 'Confirmar cambios' }))
+    expect(table.textContent).toContain('Updated product')
+
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(screen.getByRole('row', { name: /Product 26/ })).toBeTruthy()
+  }, 15000)
+
+  it('switches the interface language', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Cambiar a inglés' }))
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Your catalog, clean and ready for Shopify.',
+      }),
+    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Switch to Spanish' })).toBeTruthy()
+  })
+})
