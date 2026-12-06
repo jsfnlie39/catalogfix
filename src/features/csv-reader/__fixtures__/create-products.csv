@@ -1,0 +1,5 @@
+Title,URL handle,Description,Vendor,Status,Published on online store,Option1 name,Option1 value,Price,SKU,Charge tax,Requires shipping
+"Camiseta ""Nube""",camiseta-nube,"Algodón, suave.
+Tono azul: edición ficticia.",Atelier Ficticio,active,true,Size,S,19.99,CF-NUBE-S,true,true
+,camiseta-nube,,,,,Size,M,20.99,CF-NUBE-M,true,true
+"Lámpara ámbar",lampara-ambar,"Luz cálida — ""noche"" ✨",Taller Ficticio,active,false,Default Title,Default Title,8.50,CF-LAMPARA,false,false

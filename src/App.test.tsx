@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -33,6 +35,41 @@ describe('App', () => {
       screen.getByRole('region', { name: 'Resumen de resultados del CSV' }),
     ).toBeTruthy()
     expect(screen.getByText('Filas sin incidencias detectadas')).toBeTruthy()
+  })
+
+  it('imports a fictional Shopify update CSV and reports variant impact as a warning', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(
+      screen.getByRole('radio', {
+        name: /Actualizar productos existentes/,
+      }),
+    )
+    const csv = readFileSync(
+      resolve(
+        process.cwd(),
+        'src',
+        'features',
+        'csv-reader',
+        '__fixtures__',
+        'update-products.csv',
+      ),
+      'utf8',
+    )
+    const file = new File([csv], 'fictional-update.csv', {
+      type: 'text/csv',
+    })
+
+    await user.upload(screen.getByLabelText('Seleccionar archivo CSV'), file)
+
+    expect(await screen.findByText('fictional-update.csv')).toBeTruthy()
+    expect(
+      screen.getByRole('status', { name: 'Advertencias de Shopify' }),
+    ).toBeTruthy()
+    expect(
+      screen.queryByRole('alert', { name: 'Problemas con columnas de Shopify' }),
+    ).toBeNull()
+    expect(screen.getByRole('row', { name: /CF-ABRIGO-AZUL/ })).toBeTruthy()
   })
 
   it('previews safe corrections and applies them only after confirmation', async () => {
