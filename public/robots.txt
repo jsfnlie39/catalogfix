@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://catalogfix.seanpara109.workers.dev/sitemap.xml
