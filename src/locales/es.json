@@ -34,7 +34,15 @@
   },
   "export": {
     "download": "Descargar CSV",
-    "blocked": "Corrige los errores de lectura del CSV antes de exportar para evitar perder datos."
+    "blocked": "Corrige los errores de lectura del CSV antes de exportar para evitar perder datos.",
+    "formulaWarningTitle": "Posibles fórmulas en el CSV",
+    "formulaWarningDescription": "{{count}} celdas o encabezados comienzan con caracteres que algunas hojas de cálculo pueden interpretar como fórmulas.",
+    "formulaWarningPrompt": "Elige cómo exportar. Los datos en pantalla no se modificarán.",
+    "formulaRawRisk": "La copia sin cambios conserva los valores originales, pero algunas hojas de cálculo podrían ejecutar esas fórmulas al abrirla.",
+    "formulaEscapingNote": "La copia escapada añade una comilla inicial a los valores detectados. Esto modifica el CSV exportado y puede afectar su uso posterior en Shopify u otras herramientas; no es una protección universal.",
+    "downloadUnchanged": "Descargar sin cambios",
+    "downloadEscaped": "Descargar copia con fórmulas escapadas",
+    "cancelFormulaExport": "Cancelar"
   },
   "corrections": {
     "title": "Correcciones seguras sugeridas",

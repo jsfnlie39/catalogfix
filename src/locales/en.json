@@ -34,7 +34,15 @@
   },
   "export": {
     "download": "Download CSV",
-    "blocked": "Fix the CSV parsing errors before exporting to avoid losing data."
+    "blocked": "Fix the CSV parsing errors before exporting to avoid losing data.",
+    "formulaWarningTitle": "Possible formulas in this CSV",
+    "formulaWarningDescription": "{{count}} cells or headers start with characters that some spreadsheet apps may interpret as formulas.",
+    "formulaWarningPrompt": "Choose how to export. The data shown on screen won't be changed.",
+    "formulaRawRisk": "The unchanged copy preserves original values, but some spreadsheet apps could execute these formulas when opened.",
+    "formulaEscapingNote": "The escaped copy prefixes detected values with an apostrophe. This changes the exported CSV and may affect later use in Shopify or other tools; it isn't a universal protection.",
+    "downloadUnchanged": "Download unchanged",
+    "downloadEscaped": "Download formula-escaped copy",
+    "cancelFormulaExport": "Cancel"
   },
   "corrections": {
     "title": "Suggested safe corrections",

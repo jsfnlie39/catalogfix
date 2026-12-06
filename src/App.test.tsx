@@ -2,7 +2,7 @@
 
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import i18n from './i18n'
@@ -15,6 +15,7 @@ beforeEach(async () => {
 
 afterEach(() => {
   cleanup()
+  vi.restoreAllMocks()
 })
 
 describe('App', () => {
@@ -70,6 +71,38 @@ describe('App', () => {
       screen.queryByRole('alert', { name: 'Problemas con columnas de Shopify' }),
     ).toBeNull()
     expect(screen.getByRole('row', { name: /CF-ABRIGO-AZUL/ })).toBeTruthy()
+  })
+
+  it('asks before exporting formula-leading CSV values', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const file = new File(
+      ['Title,URL handle,Description\nTest product,test-product,=1+1'],
+      'formula-check.csv',
+      { type: 'text/csv' },
+    )
+    await user.upload(screen.getByLabelText('Seleccionar archivo CSV'), file)
+    await screen.findByText('formula-check.csv')
+
+    const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, 'click')
+    const table = screen.getByRole('table')
+    const originalTableText = table.textContent
+
+    await user.click(screen.getByRole('button', { name: 'Descargar CSV' }))
+
+    expect(
+      screen.getByRole('alert', { name: 'Posibles fórmulas en el CSV' }),
+    ).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Descargar sin cambios' }),
+    ).toBeTruthy()
+    expect(
+      screen.getByRole('button', {
+        name: 'Descargar copia con fórmulas escapadas',
+      }),
+    ).toBeTruthy()
+    expect(anchorClick).not.toHaveBeenCalled()
+    expect(table.textContent).toBe(originalTableText)
   })
 
   it('previews safe corrections and applies them only after confirmation', async () => {

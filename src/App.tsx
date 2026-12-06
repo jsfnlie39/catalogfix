@@ -20,7 +20,10 @@ import {
   validateShopifyCsvRows,
   type ShopifyCsvRowIssue,
 } from './features/validation/validateShopifyCsvRows'
-import { createCsvText } from './features/export/createCsvText'
+import {
+  countFormulaCells,
+  createCsvText,
+} from './features/export/createCsvText'
 import { summarizeCsvResults } from './features/results/summarizeCsvResults'
 
 type FileError = {
@@ -303,6 +306,8 @@ function App() {
   const [isEditPreviewVisible, setIsEditPreviewVisible] = useState(false)
   const [isCorrectionPreviewVisible, setIsCorrectionPreviewVisible] =
     useState(false)
+  const [isFormulaExportOptionsVisible, setIsFormulaExportOptionsVisible] =
+    useState(false)
   const [showAllSafeCorrections, setShowAllSafeCorrections] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const language = i18n.resolvedLanguage === 'en' ? 'en' : 'es'
@@ -311,6 +316,11 @@ function App() {
       preview && preview.errors.length === 0
         ? createSafeCsvCorrections(preview.headers, preview.rows)
         : [],
+    [preview],
+  )
+  const formulaCellCount = useMemo(
+    () =>
+      preview ? countFormulaCells(preview.headers, preview.rows) : 0,
     [preview],
   )
   const shopifyHeaderIssues = useMemo(
@@ -398,6 +408,7 @@ function App() {
     setCsvEdit(null)
     setIsEditPreviewVisible(false)
     setIsCorrectionPreviewVisible(false)
+    setIsFormulaExportOptionsVisible(false)
     setShowAllSafeCorrections(false)
     if (!file.name.toLowerCase().endsWith('.csv')) {
       setPreview(null)
@@ -441,14 +452,21 @@ function App() {
     if (file) parseFile(file)
   }
 
-  function downloadCsv() {
+  function downloadCsv(escapeFormulae?: boolean) {
     if (!preview || preview.errors.length > 0) return
+
+    if (formulaCellCount > 0 && escapeFormulae === undefined) {
+      setIsFormulaExportOptionsVisible(true)
+      return
+    }
 
     let downloadUrl: string | null = null
     const link = document.createElement('a')
 
     try {
-      const csv = createCsvText(preview.headers, preview.rows)
+      const csv = createCsvText(preview.headers, preview.rows, {
+        escapeFormulae: escapeFormulae === true,
+      })
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
       downloadUrl = URL.createObjectURL(blob)
       link.href = downloadUrl
@@ -456,6 +474,7 @@ function App() {
       document.body.appendChild(link)
       link.click()
       setFileError(null)
+      setIsFormulaExportOptionsVisible(false)
     } catch (error) {
       setFileError({
         key: 'fileError.export',
@@ -796,7 +815,7 @@ function App() {
                 </div>
                 <button
                   type="button"
-                  onClick={downloadCsv}
+                  onClick={() => downloadCsv()}
                   disabled={preview.errors.length > 0}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                 >
@@ -804,6 +823,54 @@ function App() {
                   {t('export.download')}
                 </button>
               </div>
+              {formulaCellCount > 0 && isFormulaExportOptionsVisible && (
+                <section
+                  className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
+                  aria-label={t('export.formulaWarningTitle')}
+                  role="alert"
+                >
+                  <h4 className="font-semibold">
+                    {t('export.formulaWarningTitle')}
+                  </h4>
+                  <p className="mt-1">
+                    {t('export.formulaWarningDescription', {
+                      count: formulaCellCount,
+                    })}
+                  </p>
+                  <p className="mt-2 font-medium">
+                    {t('export.formulaWarningPrompt')}
+                  </p>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    <div className="rounded-xl border border-amber-200 bg-white/80 p-3 dark:border-amber-900 dark:bg-slate-950/70">
+                      <p>{t('export.formulaRawRisk')}</p>
+                      <button
+                        type="button"
+                        onClick={() => downloadCsv(false)}
+                        className="mt-3 w-full rounded-lg border border-amber-500 px-3 py-2 font-semibold transition hover:bg-amber-100 dark:hover:bg-amber-900/50"
+                      >
+                        {t('export.downloadUnchanged')}
+                      </button>
+                    </div>
+                    <div className="rounded-xl border border-amber-200 bg-white/80 p-3 dark:border-amber-900 dark:bg-slate-950/70">
+                      <p>{t('export.formulaEscapingNote')}</p>
+                      <button
+                        type="button"
+                        onClick={() => downloadCsv(true)}
+                        className="mt-3 w-full rounded-lg bg-emerald-700 px-3 py-2 font-semibold text-white transition hover:bg-emerald-600"
+                      >
+                        {t('export.downloadEscaped')}
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsFormulaExportOptionsVisible(false)}
+                    className="mt-3 rounded-lg px-3 py-2 font-semibold underline underline-offset-2"
+                  >
+                    {t('export.cancelFormulaExport')}
+                  </button>
+                </section>
+              )}
               {preview.errors.length > 0 && (
                 <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
                   {t('export.blocked')}
