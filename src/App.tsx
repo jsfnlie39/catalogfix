@@ -64,6 +64,92 @@ function formatFileSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
+type AppIconName =
+  | 'brand'
+  | 'globe'
+  | 'sun'
+  | 'moon'
+  | 'plus'
+  | 'refresh'
+  | 'upload'
+  | 'file'
+  | 'download'
+  | 'check'
+  | 'sparkle'
+
+function AppIcon({
+  name,
+  className = 'h-5 w-5',
+}: {
+  name: AppIconName
+  className?: string
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === 'brand' && (
+        <>
+          <path d="M5 7.5 12 4l7 3.5v9L12 20l-7-3.5z" />
+          <path d="m8.5 12 2.2 2.2 4.8-4.8" />
+        </>
+      )}
+      {name === 'globe' && (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+        </>
+      )}
+      {name === 'sun' && (
+        <>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </>
+      )}
+      {name === 'moon' && <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />}
+      {name === 'plus' && <path d="M12 5v14m-7-7h14" />}
+      {name === 'refresh' && (
+        <>
+          <path d="M20 7v5h-5M4 17v-5h5" />
+          <path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3" />
+        </>
+      )}
+      {name === 'upload' && (
+        <>
+          <path d="M12 16V4m-4 4 4-4 4 4" />
+          <path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+        </>
+      )}
+      {name === 'file' && (
+        <>
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6M8 13h8m-8 4h8" />
+        </>
+      )}
+      {name === 'download' && (
+        <>
+          <path d="M12 3v12m-5-5 5 5 5-5" />
+          <path d="M5 17v3h14v-3" />
+        </>
+      )}
+      {name === 'check' && <path d="m5 12 4 4L19 6" />}
+      {name === 'sparkle' && (
+        <>
+          <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+          <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 function getStructureIssueMessage(
   issue: CsvStructureIssue,
   t: TFunction,
@@ -443,84 +529,173 @@ function App() {
 
   return (
     <main
-      className={`min-h-screen transition-colors duration-300 ${
-        darkMode ? 'bg-slate-950 text-white' : 'bg-slate-50 text-slate-900'
+      className={`relative min-h-screen overflow-hidden transition-colors duration-300 ${
+        darkMode
+          ? 'bg-[#08110e] text-slate-100'
+          : 'bg-[#f5f8f6] text-slate-900'
       }`}
     >
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <h1 className="text-2xl font-bold">
-          Catalog<span className="text-emerald-500">Fix</span>
-        </h1>
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full blur-3xl ${
+          darkMode ? 'bg-emerald-500/10' : 'bg-emerald-300/25'
+        }`}
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -left-48 top-[38rem] h-[26rem] w-[26rem] rounded-full blur-3xl ${
+          darkMode ? 'bg-teal-500/10' : 'bg-teal-200/20'
+        }`}
+      />
 
-        <div className="flex items-center gap-2">
+      <header className="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 md:flex-row md:items-center">
+        <div className="flex items-center gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-900/15">
+            <AppIcon name="brand" className="h-6 w-6" />
+          </span>
+          <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
+            Catalog<span className="text-emerald-600 dark:text-emerald-400">Fix</span>
+          </h1>
+        </div>
+
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 md:w-auto md:justify-end">
+          <span
+            className={`hidden items-center gap-2 rounded-full border px-3 py-2 text-xs font-medium sm:inline-flex ${
+              darkMode
+                ? 'border-slate-800 bg-slate-900/70 text-slate-300'
+                : 'border-slate-200 bg-white/80 text-slate-600'
+            }`}
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            {t('upload.localBadge')}
+          </span>
+          <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => i18n.changeLanguage(language === 'es' ? 'en' : 'es')}
             aria-label={t('language.switchLabel')}
-            className={`rounded-xl border px-3 py-2 text-sm font-semibold transition ${
+            className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold shadow-sm transition hover:-translate-y-0.5 ${
               darkMode
-                ? 'border-slate-700 bg-slate-900 hover:bg-slate-800'
-                : 'border-slate-200 bg-white hover:bg-slate-100'
+                ? 'border-slate-800 bg-slate-900 text-slate-200 hover:bg-slate-800'
+                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
+            <AppIcon name="globe" className="h-4 w-4" />
             {t('language.button')}
           </button>
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            className={`rounded-xl border px-4 py-2 transition ${
+            aria-label={darkMode ? t('theme.light') : t('theme.dark')}
+            className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold shadow-sm transition hover:-translate-y-0.5 ${
               darkMode
-                ? 'border-slate-700 bg-slate-900 hover:bg-slate-800'
-                : 'border-slate-200 bg-white hover:bg-slate-100'
+                ? 'border-slate-800 bg-slate-900 text-slate-200 hover:bg-slate-800'
+                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            {darkMode ? t('theme.light') : t('theme.dark')}
+            <AppIcon name={darkMode ? 'sun' : 'moon'} className="h-4 w-4" />
+            <span className="hidden sm:inline">
+              {darkMode ? t('theme.light') : t('theme.dark')}
+            </span>
+            <span className="sm:hidden">
+              {darkMode ? t('theme.lightShort') : t('theme.darkShort')}
+            </span>
           </button>
+          </div>
         </div>
       </header>
 
-      <section className="mx-auto max-w-3xl px-6 pb-16 pt-16 text-center">
-        <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
-          {t('hero.title')}
-        </h2>
-
-        <p className={`mt-5 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-          {t('hero.description')}
-        </p>
+      <section className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pt-10">
+        <div className="motion-enter mx-auto max-w-3xl text-center">
+          <span
+            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wide ${
+              darkMode
+                ? 'border-emerald-900/80 bg-emerald-950/60 text-emerald-300'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+            }`}
+          >
+            <AppIcon name="sparkle" className="h-4 w-4" />
+            {t('hero.eyebrow')}
+          </span>
+          <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            {t('hero.title')}
+          </h2>
+          <p className={`mx-auto mt-4 max-w-2xl text-base leading-7 sm:text-lg ${
+            darkMode ? 'text-slate-400' : 'text-slate-600'
+          }`}>
+            {t('hero.description')}
+          </p>
+        </div>
 
         <fieldset
-          className={`mt-8 rounded-2xl border p-5 text-left ${
+          className={`mx-auto mt-8 max-w-4xl rounded-3xl border p-4 shadow-sm sm:p-5 ${
             darkMode
-              ? 'border-slate-700 bg-slate-900'
-              : 'border-slate-200 bg-white'
+              ? 'border-slate-800 bg-slate-900/75'
+              : 'border-slate-200 bg-white/90'
           }`}
         >
-          <legend className="px-2 font-semibold">{t('importMode.legend')}</legend>
+          <legend className="px-2 text-sm font-semibold">
+            {t('importMode.legend')}
+          </legend>
           <div className="grid gap-3 sm:grid-cols-2">
-            {(['create', 'update'] as const).map((mode) => (
-              <label
-                key={mode}
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
-                  importMode === mode
-                    ? 'border-emerald-500 bg-emerald-500/10'
-                    : darkMode
-                      ? 'border-slate-700'
-                      : 'border-slate-200'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="import-mode"
-                  value={mode}
-                  checked={importMode === mode}
-                  onChange={() => setImportMode(mode)}
-                  className="accent-emerald-600"
-                />
-                <span className="text-sm font-medium">
-                  {t(`importMode.${mode}`)}
-                </span>
-              </label>
-            ))}
+            {(['create', 'update'] as const).map((mode) => {
+              const isSelected = importMode === mode
+              return (
+                <label
+                  key={mode}
+                  className={`flex h-full cursor-pointer items-start gap-3 rounded-2xl border p-4 text-left transition duration-200 hover:-translate-y-0.5 focus-within:ring-2 focus-within:ring-emerald-500/40 sm:p-5 ${
+                    isSelected
+                      ? darkMode
+                        ? 'border-emerald-700 bg-emerald-950/50 shadow-sm'
+                        : 'border-emerald-400 bg-emerald-50/80 shadow-sm'
+                      : darkMode
+                        ? 'border-slate-800 bg-slate-950/40 hover:border-slate-700'
+                        : 'border-slate-200 bg-white hover:border-slate-300'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="import-mode"
+                    value={mode}
+                    checked={isSelected}
+                    onChange={() => setImportMode(mode)}
+                    className="sr-only"
+                  />
+                  <span
+                    className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${
+                      isSelected
+                        ? 'bg-emerald-600 text-white'
+                        : darkMode
+                          ? 'bg-slate-800 text-slate-300'
+                          : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    <AppIcon name={mode === 'create' ? 'plus' : 'refresh'} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">
+                      {t(`importMode.${mode}`)}
+                    </span>
+                    <span className={`mt-1 block text-xs leading-5 ${
+                      darkMode ? 'text-slate-400' : 'text-slate-500'
+                    }`}>
+                      {t(`importMode.${mode}Description`)}
+                    </span>
+                  </span>
+                  <span
+                    className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border ${
+                      isSelected
+                        ? 'border-emerald-600 bg-emerald-600 text-white'
+                        : darkMode
+                          ? 'border-slate-600'
+                          : 'border-slate-300'
+                    }`}
+                  >
+                    {isSelected && <AppIcon name="check" className="h-3.5 w-3.5" />}
+                  </span>
+                </label>
+              )
+            })}
           </div>
         </fieldset>
 
@@ -535,21 +710,29 @@ function App() {
             }
           }}
           onDrop={handleDrop}
-          className={`mt-12 rounded-2xl border-2 border-dashed p-8 transition sm:p-12 ${
+          className={`mx-auto mt-6 max-w-4xl rounded-3xl border-2 border-dashed p-6 text-center shadow-sm transition-all duration-200 sm:p-10 ${
             isDragging
-              ? 'border-emerald-500 bg-emerald-500/10'
+              ? 'scale-[1.01] border-emerald-500 bg-emerald-500/10 ring-4 ring-emerald-500/10'
               : darkMode
-                ? 'border-slate-700 bg-slate-900'
-                : 'border-slate-300 bg-white'
+                ? 'border-slate-700 bg-slate-900/70 hover:border-slate-600'
+                : 'border-slate-300 bg-white/90 hover:border-emerald-300'
           }`}
         >
-          <div className="mb-4 text-5xl" aria-hidden="true">
-            📁
+          <div className={`mx-auto grid h-16 w-16 place-items-center rounded-2xl ${
+            darkMode
+              ? 'bg-emerald-950 text-emerald-300'
+              : 'bg-emerald-100 text-emerald-700'
+          }`}>
+            <AppIcon name="upload" className="h-8 w-8" />
           </div>
 
-          <h3 className="text-xl font-semibold">{t('upload.title')}</h3>
+          <h3 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">
+            {t('upload.title')}
+          </h3>
 
-          <p className={`mt-2 text-sm ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+          <p className={`mx-auto mt-2 max-w-lg text-sm leading-6 ${
+            darkMode ? 'text-slate-400' : 'text-slate-500'
+          }`}>
             {t('upload.instructions')}
           </p>
 
@@ -568,47 +751,71 @@ function App() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="mt-6 rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white transition hover:bg-emerald-500"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:bg-emerald-500 active:translate-y-0"
           >
+            <AppIcon name="upload" className="h-4 w-4" />
             {t('upload.select')}
           </button>
+          <p className={`mt-3 text-xs ${darkMode ? 'text-slate-500' : 'text-slate-400'}`}>
+            {t('upload.formatHint')}
+          </p>
 
           {fileError && (
-            <p className="mt-4 text-sm text-red-500" role="alert">
+            <p
+              className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+              role="alert"
+            >
               {t(fileError.key, { message: fileError.message })}
             </p>
           )}
+        </div>
 
-          {preview && (
-            <div className="mt-8 text-left" aria-live="polite">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-semibold">{preview.fileName}</p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className={`text-sm ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+        {preview && (
+            <div className="mx-auto mt-8 max-w-6xl space-y-4 text-left" aria-live="polite">
+              <div className={`flex flex-col gap-4 rounded-2xl border p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between ${
+                darkMode
+                  ? 'border-slate-800 bg-slate-950/70'
+                  : 'border-slate-200 bg-white'
+              }`}>
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${
+                    darkMode
+                      ? 'bg-slate-800 text-emerald-300'
+                      : 'bg-emerald-50 text-emerald-700'
+                  }`}>
+                    <AppIcon name="file" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold">{preview.fileName}</p>
+                    <p className={`mt-1 text-xs ${
+                      darkMode ? 'text-slate-400' : 'text-slate-500'
+                    }`}>
                     {preview.fileSize} · {t('preview.dataRows', { count: preview.rowCount })}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={downloadCsv}
-                    disabled={preview.errors.length > 0}
-                    className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    {t('export.download')}
-                  </button>
+                    </p>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={downloadCsv}
+                  disabled={preview.errors.length > 0}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                >
+                  <AppIcon name="download" className="h-4 w-4" />
+                  {t('export.download')}
+                </button>
               </div>
               {preview.errors.length > 0 && (
-                <p className="mt-2 text-xs text-amber-600 dark:text-amber-300">
+                <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
                   {t('export.blocked')}
                 </p>
               )}
 
               {safeCsvCorrections.length > 0 && (
                 <section
-                  className={`mt-4 rounded-lg border p-4 ${
+                  className={`rounded-2xl border p-4 ${
                     darkMode
-                      ? 'border-slate-700 bg-slate-950/50'
-                      : 'border-slate-200 bg-slate-50'
+                      ? 'border-emerald-900/70 bg-emerald-950/20'
+                      : 'border-emerald-200 bg-emerald-50/60'
                   }`}
                   aria-label={t('corrections.title')}
                 >
@@ -627,7 +834,7 @@ function App() {
                         setShowAllSafeCorrections(false)
                       }}
                       disabled={csvEdit !== null}
-                      className="mt-3 rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-emerald-300 dark:hover:bg-emerald-950"
+                      className="mt-3 rounded-xl border border-emerald-600 px-4 py-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
                     >
                       {t('corrections.review')}
                     </button>
@@ -636,7 +843,7 @@ function App() {
                       <h5 className="font-semibold">
                         {t('corrections.previewTitle')}
                       </h5>
-                      <ul className="mt-2 max-h-64 space-y-1 overflow-y-auto text-sm">
+                      <ul className="mt-3 max-h-64 space-y-2 overflow-y-auto text-sm">
                         {safeCsvCorrections
                           .slice(
                             0,
@@ -647,7 +854,9 @@ function App() {
                           .map((correction, index) => (
                             <li
                               key={`${correction.row}-${correction.columnIndex}-${index}`}
-                              className="break-words"
+                              className={`break-words rounded-lg px-3 py-2 ${
+                                darkMode ? 'bg-slate-900/70' : 'bg-white/80'
+                              }`}
                             >
                               {t('corrections.change', {
                                 row: correction.row,
@@ -667,7 +876,7 @@ function App() {
                           <button
                             type="button"
                             onClick={() => setShowAllSafeCorrections(true)}
-                            className="mt-2 text-sm font-semibold underline underline-offset-2"
+                            className="mt-2 text-sm font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-300"
                           >
                             {t('corrections.showAll', {
                               count: safeCsvCorrections.length,
@@ -678,7 +887,7 @@ function App() {
                         <button
                           type="button"
                           onClick={confirmSafeCsvCorrections}
-                          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500"
+                          className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500"
                         >
                           {t('corrections.confirm', {
                             count: safeCsvCorrections.length,
@@ -690,7 +899,7 @@ function App() {
                             setIsCorrectionPreviewVisible(false)
                             setShowAllSafeCorrections(false)
                           }}
-                          className={`rounded-lg border px-4 py-2 text-sm font-semibold ${
+                          className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                             darkMode
                               ? 'border-slate-700 hover:bg-slate-800'
                               : 'border-slate-300 hover:bg-slate-100'
@@ -706,10 +915,10 @@ function App() {
 
               {resultsSummary && (
                 <section
-                  className={`mt-4 rounded-lg border p-4 ${
+                  className={`rounded-2xl border p-4 ${
                     darkMode
-                      ? 'border-slate-700 bg-slate-950/50'
-                      : 'border-slate-200 bg-slate-50'
+                      ? 'border-slate-800 bg-slate-950/70'
+                      : 'border-slate-200 bg-white/80'
                   }`}
                   aria-label={t('summary.ariaLabel')}
                 >
@@ -723,7 +932,11 @@ function App() {
                       [t('summary.warnings'), resultsSummary.warningCount],
                       [t('summary.recommendations'), resultsSummary.recommendationCount],
                     ].map(([label, count]) => (
-                      <div key={label} className="rounded-lg bg-white/70 p-3 dark:bg-slate-900">
+                      <div key={label} className={`rounded-xl border p-3 ${
+                        darkMode
+                          ? 'border-slate-800 bg-slate-900'
+                          : 'border-slate-100 bg-slate-50'
+                      }`}>
                         <p className={`text-xs ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
                           {label}
                         </p>
@@ -738,7 +951,10 @@ function App() {
               )}
 
               {preview.errors.length > 0 && (
-                <ul className="mt-3 space-y-1 text-sm text-red-500" role="alert">
+                <ul
+                  className="space-y-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+                  role="alert"
+                >
                   {preview.errors.map((error, index) => (
                     <li key={`${error.code}-${error.row}-${index}`}>
                     {error.row === undefined
@@ -756,7 +972,7 @@ function App() {
 
               {(shopifyHeaderErrors.length > 0 || shopifyRowErrors.length > 0) && (
                 <section
-                  className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-900 dark:bg-red-950/40 dark:text-red-200"
+                  className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
                   role="alert"
                   aria-label={t('shopify.errorsLabel')}
                 >
@@ -793,7 +1009,7 @@ function App() {
 
               {shopifyHeaderWarnings.length > 0 && (
                 <section
-                  className="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"
+                  className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"
                   aria-label={t('shopify.warningLabel')}
                   role="status"
                 >
@@ -818,10 +1034,10 @@ function App() {
 
               {preview.structureIssues.length > 0 || skuRecommendations.length > 0 ? (
                 <section
-                  className={`mt-4 rounded-lg p-4 text-sm ${
+                  className={`rounded-2xl border p-4 text-sm ${
                     darkMode
-                      ? 'bg-amber-950/40 text-amber-200'
-                      : 'bg-amber-50 text-amber-900'
+                      ? 'border-amber-900 bg-amber-950/40 text-amber-200'
+                      : 'border-amber-200 bg-amber-50 text-amber-900'
                   }`}
                   aria-label={t('structure.ariaLabel')}
                 >
@@ -853,9 +1069,9 @@ function App() {
 
               {csvEdit && originalEditRow && (
                 <section
-                  className={`mt-4 rounded-lg border p-4 ${
+                  className={`rounded-2xl border p-4 ${
                     darkMode
-                      ? 'border-slate-700 bg-slate-950/50'
+                      ? 'border-slate-800 bg-slate-950/70'
                       : 'border-slate-200 bg-white'
                   }`}
                   aria-label={t('editor.ariaLabel')}
@@ -892,7 +1108,7 @@ function App() {
                                 : current,
                             )
                           }}
-                          className={`min-w-0 rounded-lg border px-3 py-2 ${
+                          className={`min-w-0 rounded-xl border px-3 py-2.5 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 ${
                             darkMode
                               ? 'border-slate-700 bg-slate-900 text-white'
                               : 'border-slate-300 bg-white text-slate-900'
@@ -903,8 +1119,8 @@ function App() {
                   </div>
 
                   {isEditPreviewVisible && (
-                    <div className={`mt-4 rounded-lg p-4 ${
-                      darkMode ? 'bg-slate-900' : 'bg-slate-50'
+                    <div className={`mt-4 rounded-xl border p-4 ${
+                      darkMode ? 'border-slate-800 bg-slate-900' : 'border-slate-100 bg-slate-50'
                     }`}>
                       <h5 className="font-semibold">{t('editor.previewTitle')}</h5>
                       {draftChanges.length === 0 ? (
@@ -940,7 +1156,7 @@ function App() {
                       <button
                         type="button"
                         onClick={() => setIsEditPreviewVisible(true)}
-                        className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500"
+                        className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500"
                       >
                         {t('editor.preview')}
                       </button>
@@ -950,7 +1166,7 @@ function App() {
                         type="button"
                         onClick={confirmRowEdit}
                         disabled={!hasDraftChanges}
-                        className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {t('editor.confirm')}
                       </button>
@@ -958,7 +1174,7 @@ function App() {
                     <button
                       type="button"
                       onClick={cancelRowEdit}
-                      className={`rounded-lg border px-4 py-2 text-sm font-semibold ${
+                      className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                         darkMode
                           ? 'border-slate-700 hover:bg-slate-800'
                           : 'border-slate-300 hover:bg-slate-100'
@@ -970,19 +1186,21 @@ function App() {
                 </section>
               )}
 
-              <div className="mt-4 overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700">
+              <div className={`overflow-x-auto rounded-2xl border shadow-sm ${
+                darkMode ? 'border-slate-800 bg-slate-950/70' : 'border-slate-200 bg-white'
+              }`}>
                 <table className="min-w-full border-collapse text-sm">
-                  <thead className={darkMode ? 'bg-slate-800' : 'bg-slate-100'}>
+                  <thead className={darkMode ? 'bg-slate-800/90 text-slate-200' : 'bg-slate-50 text-slate-700'}>
                     <tr>
-                      <th scope="col" className="whitespace-nowrap px-3 py-2 text-left font-semibold">
+                      <th scope="col" className="whitespace-nowrap border-b border-inherit px-4 py-3 text-left font-semibold">
                         #
                       </th>
                       {preview.headers.map((header, index) => (
-                        <th key={`${header}-${index}`} scope="col" className="whitespace-nowrap px-3 py-2 text-left font-semibold">
+                        <th key={`${header}-${index}`} scope="col" className="whitespace-nowrap border-b border-inherit px-4 py-3 text-left font-semibold">
                           {header || t('table.column', { number: index + 1 })}
                         </th>
                       ))}
-                      <th scope="col" className="px-3 py-2 text-left font-semibold">
+                      <th scope="col" className="whitespace-nowrap border-b border-inherit px-4 py-3 text-left font-semibold">
                         {t('editor.edit')}
                       </th>
                     </tr>
@@ -994,23 +1212,29 @@ function App() {
                       return (
                         <tr
                           key={absoluteRowIndex}
-                          className={rowIndex % 2 === 0 ? '' : darkMode ? 'bg-slate-900' : 'bg-slate-50'}
+                          className={`border-b last:border-b-0 transition-colors hover:bg-emerald-50/60 dark:hover:bg-emerald-950/20 ${
+                            rowIndex % 2 === 0
+                              ? ''
+                              : darkMode
+                                ? 'bg-slate-900/60'
+                                : 'bg-slate-50/70'
+                          }`}
                         >
-                          <td className="whitespace-nowrap px-3 py-2 text-slate-500">
+                          <td className="whitespace-nowrap px-4 py-3 text-slate-500 dark:text-slate-400">
                             {csvRowNumber}
                           </td>
                           {preview.headers.map((_, columnIndex) => (
-                            <td key={columnIndex} className="max-w-64 truncate px-3 py-2">
+                            <td key={columnIndex} className="max-w-64 truncate px-4 py-3">
                               {row[columnIndex] ?? ''}
                             </td>
                           ))}
-                          <td className="px-3 py-2">
+                          <td className="px-4 py-3">
                             <button
                               type="button"
                               onClick={() => startRowEdit(absoluteRowIndex)}
                               disabled={preview.errors.length > 0}
                               aria-label={t('editor.editRow', { row: csvRowNumber })}
-                              className={`rounded-lg border px-3 py-1 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                                 darkMode
                                   ? 'border-slate-700 hover:bg-slate-800'
                                   : 'border-slate-300 hover:bg-slate-100'
@@ -1026,7 +1250,7 @@ function App() {
                       <tr>
                         <td
                           colSpan={preview.headers.length + 2}
-                          className="px-3 py-4 text-center text-slate-500"
+                          className="px-4 py-8 text-center text-slate-500"
                         >
                           {t('preview.emptyRows')}
                         </td>
@@ -1038,7 +1262,7 @@ function App() {
               {pageCount > 1 && (
                 <nav
                   aria-label={t('editor.pagination')}
-                  className="mt-3 flex flex-wrap items-center justify-between gap-3"
+                  className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/70 p-3 dark:border-slate-800 dark:bg-slate-950/60"
                 >
                   <button
                     type="button"
@@ -1047,7 +1271,7 @@ function App() {
                       cancelRowEdit()
                       setPageIndex((current) => current - 1)
                     }}
-                    className="rounded-lg border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800"
                   >
                     {t('editor.previousPage')}
                   </button>
@@ -1065,7 +1289,7 @@ function App() {
                       cancelRowEdit()
                       setPageIndex((current) => current + 1)
                     }}
-                    className="rounded-lg border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800"
                   >
                     {t('editor.nextPage')}
                   </button>
@@ -1073,7 +1297,6 @@ function App() {
               )}
             </div>
           )}
-        </div>
 
         <p className={`mt-6 text-sm ${darkMode ? 'text-slate-500' : 'text-slate-400'}`}>
           {t('upload.privacy')}

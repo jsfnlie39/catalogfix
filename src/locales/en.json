@@ -5,9 +5,12 @@
   },
   "theme": {
     "light": "☀️ Light mode",
-    "dark": "🌙 Dark mode"
+    "dark": "🌙 Dark mode",
+    "lightShort": "Light",
+    "darkShort": "Dark"
   },
   "hero": {
+    "eyebrow": "LOCAL SHOPIFY VALIDATION",
     "title": "Your catalog, clean and ready for Shopify.",
     "description": "Validate, find issues, and correct CSV files directly in your browser."
   },
@@ -15,6 +18,8 @@
     "legend": "What would you like to do?",
     "create": "Create new products",
     "update": "Update existing products",
+    "createDescription": "Prepare products and variants to add to your store.",
+    "updateDescription": "Review changes for products that already have a URL handle.",
     "createShort": "create products",
     "updateShort": "update products"
   },
@@ -23,6 +28,8 @@
     "instructions": "Drag your file here or choose it from your device.",
     "select": "Select file",
     "selectAria": "Select CSV file",
+    "localBadge": "100% local · private",
+    "formatHint": "CSV · UTF-8 · Your file stays on this device",
     "privacy": "Your files are processed locally. They are never uploaded to our servers."
   },
   "export": {

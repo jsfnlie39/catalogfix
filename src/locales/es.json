@@ -5,9 +5,12 @@
   },
   "theme": {
     "light": "☀️ Modo claro",
-    "dark": "🌙 Modo oscuro"
+    "dark": "🌙 Modo oscuro",
+    "lightShort": "Claro",
+    "darkShort": "Oscuro"
   },
   "hero": {
+    "eyebrow": "VALIDACIÓN LOCAL PARA SHOPIFY",
     "title": "Tu catálogo, limpio y listo para Shopify.",
     "description": "Valida, detecta errores y corrige archivos CSV directamente desde tu navegador."
   },
@@ -15,6 +18,8 @@
     "legend": "¿Qué quieres hacer?",
     "create": "Crear productos nuevos",
     "update": "Actualizar productos existentes",
+    "createDescription": "Prepara productos y variantes para agregarlos a tu tienda.",
+    "updateDescription": "Revisa cambios para productos que ya tienen URL handle.",
     "createShort": "crear productos",
     "updateShort": "actualizar productos"
   },
@@ -23,6 +28,8 @@
     "instructions": "Arrastra tu archivo aquí o selecciónalo desde tu equipo.",
     "select": "Seleccionar archivo",
     "selectAria": "Seleccionar archivo CSV",
+    "localBadge": "100 % local · privado",
+    "formatHint": "CSV · UTF-8 · Tu archivo permanece en este dispositivo",
     "privacy": "Tus archivos se procesan localmente. No se suben a nuestros servidores."
   },
   "export": {
